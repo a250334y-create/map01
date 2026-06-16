@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+	<!-- 文字エンコーディングをUTF-8に設定（日本語などの文字化けを防ぐ） -->
+	<meta charset="utf-8">
+
+	<!-- ブラウザのタブに表示されるページタイトル -->
+	<title>My First Web Map</title>
+
+	<!-- MapLibre GLのスタイルシート（地図の見た目を定義） -->
+	<link href="https://unpkg.com/maplibre-gl@5.3.0/dist/maplibre-gl.css" rel="stylesheet">
+
+	<!-- 独自のスタイルシート（地図のサイズなどをカスタマイズ） -->
+	<link rel="stylesheet" href="style.css">
+</head>
+
+
+<body>
+
+	<!-- タイトル -->
+<div id="title">
+	<img src="hama.PNG" id="hama">
+	<h1>近くのはま寿司</h1>
+</div>
+	<!-- 地図 -->
+	<div id="map"></div>
+
+	<script src="https://unpkg.com/maplibre-gl@5.3.0/dist/maplibre-gl.js"></script>
+<script>
+
+	// 地図作成
+	const map = new maplibregl.Map({
+		container: 'map',
+style: 'https://tile.openstreetmap.jp/styles/maptiler-basic-ja/style.json',
+		center: [139.7671, 35.6812],
+		zoom: 4
+	});
+
+	// ズームボタン
+	map.addControl(new maplibregl.NavigationControl());
+
+	// ===== ① 現在地を取得 =====
+	navigator.geolocation.getCurrentPosition((position) => {
+
+		const userLng = position.coords.longitude;
+		const userLat = position.coords.latitude;
+
+		// 現在地へ移動
+		map.setCenter([userLng, userLat]);
+
+		// 拡大
+		map.setZoom(13);
+
+		// 青マーカー
+		new maplibregl.Marker({ color: "blue" })
+			.setLngLat([userLng, userLat])
+			.setPopup(
+				new maplibregl.Popup()
+					.setHTML("<h3>現在地</h3>")
+			)
+			.addTo(map);
+
+	});
+
+new maplibregl.Marker({ color: "red" })
+	.setLngLat([139.945147, 35.820251])
+	.setPopup(
+		new maplibregl.Popup()
+			.setHTML(`
+				<h3>はま寿司 松戸小金原店</h3>
+				<p>千葉県松戸市</p>
+			`)
+	)
+	.addTo(map);
+
+</script>
+
+</script>
+
+</body>
+
+</html>
+
